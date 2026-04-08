@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+    <h1>Current Personnel in Orbit</h1>
+    <p style="color: var(--neon);">> Total Humans in Space: {{ count }}</p>
+
+    <div style="margin-top: 30px;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--neon); text-align: left;">
+                    <th style="padding: 10px;">NAME</th>
+                    <th style="padding: 10px;">VESSEL / STATION</th>
+                    <th style="padding: 10px;">STATUS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for person in people %}
+                <tr style="border-bottom: 1px solid var(--blueprint-line);">
+                    <td style="padding: 15px;">{{ person.name }}</td>
+                    <td style="padding: 15px; opacity: 0.8;">{{ person.craft }}</td>
+                    <td style="padding: 15px; color: var(--neon);">[ ACTIVE ]</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <p style="margin-top: 40px; font-size: 0.8rem; opacity: 0.5;">
+        // Data synchronized with Open-Notify Astronauts API.
+    </p>
+</div>
+{% endblock %}

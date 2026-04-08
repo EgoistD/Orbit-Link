@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel">
+    <h1>Orbital Velocity Calculator</h1>
+    <p>Calculate the required velocity ($v$) for a stable circular orbit.</p>
+    
+    <form method="POST" style="margin-top: 30px;">
+        <label>Enter Altitude(km):</label>
+        <input type="number" name="altitude" step="0.1" placeholder="e.g. 400" required>
+        <button type="submit" class="btn">RUN COMPUTATION</button>
+    </form>
+
+    {% if result %}
+    <div style="margin-top: 40px; border-top: 1px dashed var(--neon); padding-top: 20px;">
+        <h3>Computation Results:</h3>
+        <p>Input Altitude: {{ altitude }} km</p>
+        <p style="font-size: 1.5rem;">Required Velocity: <span style="color: var(--neon)">{{ result }} m/s</span></p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
